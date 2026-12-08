@@ -11,6 +11,22 @@ This is intentionally scoped for terminal feasibility (read-only, small componen
 - Renders supported components with OpenTUI/Solid elements.
 - Shows an explicit error when output is invalid or outside the allowed library (no silent "best effort" support for unknown components).
 
+## Screenshots
+
+### Terminal (TUI)
+
+![TUI screenshot 1](screenshots/tui/Screenshot%202026-12-08%20221617.png)
+![TUI screenshot 2](screenshots/tui/Screenshot%202026-12-08%20221718.png)
+![TUI screenshot 3](screenshots/tui/Screenshot%202026-12-08%20222151.png)
+![TUI screenshot 4](screenshots/tui/Screenshot%202026-12-08%20222201.png)
+
+### Desktop
+
+![Desktop screenshot 1](screenshots/desktop/Screenshot%202026-12-08%20222313.png)
+![Desktop screenshot 2](screenshots/desktop/Screenshot%202026-12-08%20222326.png)
+![Desktop screenshot 3](screenshots/desktop/Screenshot%202026-12-08%20222338.png)
+![Desktop screenshot 4](screenshots/desktop/Screenshot%202026-12-08%20222405.png)
+
 ## Allowed components (MVP)
 
 `Root`, `Row`, `Card`, `Title`, `Text`, `Badge`, `KeyValue`, `Table`, `List`, `Divider`, `Callout`, `CodeBlock`, `BarChart`, `Image`, `Point`, `LineChart`, `AreaChart`, `PieChart`, `Progress`, `Metric`, `StackedBar`, `Sparkline`, `Steps`, `Tree`.
