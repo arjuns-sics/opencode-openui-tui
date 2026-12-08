@@ -42,7 +42,13 @@ npm install
 npm run generate:prompt
 ```
 
-3. Load the plugin in OpenCode (TUI-only package). Add this directory/package to `plugins` in `cli.json` (global `~/.config/opencode/cli.json` or `$XDG_CONFIG_HOME/opencode/cli.json`), per https://opencode.ai/docs/build/plugins/cli. (A TUI-only package is configured in `cli.json`, not `opencode.json`.)
+3. Load the plugin in OpenCode (global config). Add this directory/package to `plugins` in `opencode.json` / `opencode.jsonc` (global `~/.config/opencode/opencode.json(c)`), per https://opencode.ai/docs/build/plugins. This loads the server part (so TUI can load the `./tui` part) and the `./gui-experimental` part for Desktop.
+
+   ```json
+   { "plugins": ["C:\\Users\\arjun\\opencode-openui-tui"] }
+   ```
+
+   (For a TUI-only remote-server fallback, `cli.json` can also be used, but `opencode.json` is the unified config.)
 
 4. Constrain the model (important): create a dedicated OpenCode agent/mode that uses `src/generated/system-prompt.md` as its instructions (see OpenCode config/agent docs: https://opencode.ai/docs/config). This ensures the model only knows the allowed components. Do not rely on the renderer to "support everything".
 

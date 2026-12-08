@@ -5,10 +5,13 @@
     "type":  "module",
     "description":  "OpenCode TUI plugin that renders constrained OpenUI Lang blocks as terminal UI",
     "exports":  {
-                    "./tui":  "./src/tui.tsx"
+                    ".":  "./src/index.ts",
+                    "./tui":  "./src/tui.tsx",
+                    "./gui-experimental":  "./dist/gui-experimental.cjs"
                 },
     "files":  [
                   "src",
+                  "dist",
                   "README.md"
               ],
     "scripts":  {
