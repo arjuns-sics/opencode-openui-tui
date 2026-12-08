@@ -6,7 +6,8 @@ This is intentionally scoped for terminal feasibility (read-only, small componen
 
 ## What it does
 
-- Registers a TUI markdown code-block renderer for `openui`.
+- Registers a read-only `openui` agent (plan-like, primary) that only ever emits constrained OpenUI Lang.
+- Registers a TUI markdown code-block renderer for `openui` (and a Desktop GUI code-block renderer).
 - Parses OpenUI Lang with `@openuidev/lang-core` using this repo's library schema.
 - Renders supported components with OpenTUI/Solid elements.
 - Shows an explicit error when output is invalid or outside the allowed library (no silent "best effort" support for unknown components).
@@ -41,7 +42,7 @@ Not supported (by design): forms/inputs, buttons/actions/callbacks, arbitrary st
 - `src/generated/spec.json` — generated library spec (for tooling/reference).
 - `src/generated/system-prompt.md` — generated constrained system prompt (use this for the agent).
 - `src/tui.tsx` — OpenCode TUI plugin (`registerCodeBlockRenderer("openui", ...)`).
-- `src/index.ts` — minimal server plugin entry.
+- `src/index.ts` — server plugin entry; registers the read-only `openui` agent (via `ctx.agent.transform`) when loaded from `opencode.json`.
 - `scripts/generate-prompt.mjs` — regenerates spec + prompt.
 
 ## Install / use
@@ -66,7 +67,13 @@ npm run generate:prompt
 
    (For a TUI-only remote-server fallback, `cli.json` can also be used, but `opencode.json` is the unified config.)
 
-4. Constrain the model (important): create a dedicated OpenCode agent/mode that uses `src/generated/system-prompt.md` as its instructions (see OpenCode config/agent docs: https://opencode.ai/docs/config). This ensures the model only knows the allowed components. Do not rely on the renderer to "support everything".
+4. The `openui` agent (the constraint) is registered automatically by the server part when the plugin loads from `opencode.json` — so `opencode plugin add` is enough; no manual agent file needed. It is a read-only, primary, plan-like agent whose system prompt is the generated OpenUI prompt (`src/generated/system-prompt.md`, also built at runtime from `src/library.ts`) plus OpenCode/plan-mode context. If you already have your own `openui` agent (config or `~/.config/opencode/agents/openui.md`), the plugin leaves it untouched. To opt out of auto-registration:
+
+   ```json
+   { "plugins": [{ "package": "opencode-openui-tui", "options": { "agent": false } }] }
+   ```
+
+   Select the `openui` agent in a session to get constrained OpenUI answers. (Existing sessions keep their current agent; switch agents or start a new session.)
 
 ## How the constraint works
 
@@ -76,6 +83,6 @@ npm run generate:prompt
 
 ## Notes
 
-- This targets the OpenCode **TUI** plugin surface. A Desktop (GUI) renderer would be a different `gui-experimental` part and could reuse the same library/spec.
+- This package ships three parts sharing one library/spec: **TUI** (`./tui`, OpenTUI renderer), **Desktop GUI** (`./gui-experimental`, experimental Solid renderer), and the **server** part (agent registration). The web app's GUI-plugin loading is still landing upstream, so Desktop is the GUI surface for now.
 - The code-block renderer hook renders `openui` fenced blocks; it does not replace OpenCode's whole message renderer.
 - OpenUI reference: https://www.openui.com/docs and https://github.com/thesysdev/openui (see `examples/harnesses/pi` for the prompt/spec pattern used here).
