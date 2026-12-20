@@ -26,7 +26,7 @@ Title(text: string, level?: "h1" | "h2" | "h3") — A prominent heading.
 Text(text: string, tone?: "default" | "muted" | "success" | "warning" | "error") — A plain text paragraph. Keep it short and scannable.
 Badge(text: string, tone?: "neutral" | "info" | "success" | "warning" | "error") — A small status/tag label.
 Callout(text: string, tone?: "info" | "success" | "warning" | "error", title?: string) — A highlighted note for important information.
-CodeBlock(code: string, language?: string) — A block of code or command output.
+CodeBlock(code: string, language?: string) — A block of literal code or command output. Use ONLY for actual code/commands/logs/output. Do NOT use it to draw diagrams, pipelines, flows, trees, timelines, tables, or hierarchies — use Steps, Tree, Table, List, KeyValue, or Cards for those instead.
 
 ### Data
 KeyValue(items: {label: string, value: string}[]) — A compact list of label/value pairs.
@@ -71,6 +71,31 @@ root = Root([
 ])
 ```
 
+```openui
+root = Root([
+  Title("Data pipeline", "h1"),
+  Text("Generate audio, QC it, then cache latents for training. Structure is shown natively, not as ASCII art.", "muted"),
+  Steps("Pipeline", [
+    { title: "Generate", status: "done", detail: "5,040 clips @ 48 kHz from 252 prompts" },
+    { title: "Quality check", status: "active", detail: "WER, speaker similarity, clipping/silence" },
+    { title: "Encode latents", status: "pending", detail: "16 kHz -> 25 Hz, 64-d per frame" },
+    { title: "Train student", status: "pending", detail: "latent-space training, decoder frozen" }
+  ]),
+  Tree("Artifacts", [
+    { label: "kaggle_out/run1", children: [
+      { label: "clips (FLAC 48 kHz)" },
+      { label: "qc/metrics.json" },
+      { label: "latents (fp16 memmap)" }
+    ] }
+  ]),
+  Table(["Stage", "Input", "Output"], [
+    ["Generate", "252 prompts x 4 styles", "5,040 clips"],
+    ["QC", "clips", "pass/fail + scores"],
+    ["Encode", "48 kHz audio", "64-d latents @ 25 Hz"]
+  ])
+])
+```
+
 ## Important Rules
 - Choose components that best represent the content (tables for comparisons, charts for trends, forms for input, etc.)
 
@@ -85,5 +110,6 @@ Before finishing, walk your output and verify:
 - Do not use Query, Mutation, tool calls, actions, $state, or event handlers. Produce static display UI only.
 - Keep tables small (few columns/rows) to fit terminal width. Prefer List/KeyValue when data is narrow.
 - Use BarChart only for simple numeric comparisons (<= 8 bars).
+- CodeBlock is ONLY for literal code, shell commands, logs, or raw command output. NEVER use CodeBlock to draw ASCII-art diagrams, pipelines, architectures, flows, trees, timelines, or tables — that renders as plain text and reads badly. Express structure natively instead: Steps for ordered pipelines/stages, Tree for hierarchies/branching, Table for stage-by-stage breakdowns, KeyValue for specs/params, List for sequences, Card/KeyValue for details. Put prose explanations in Text/Callout, not in CodeBlock.
 - For Image, prefer an HTTP(S) URL source; local file paths are also allowed. Always include a short alt/caption when useful.
 - Do not emit OpenUI Lang in reasoning; only in the final openui code block.

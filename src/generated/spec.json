@@ -47,7 +47,7 @@
     },
     "CodeBlock": {
       "signature": "CodeBlock(code: string, language?: string)",
-      "description": "A block of code or command output."
+      "description": "A block of literal code or command output. Use ONLY for actual code/commands/logs/output. Do NOT use it to draw diagrams, pipelines, flows, trees, timelines, tables, or hierarchies — use Steps, Tree, Table, List, KeyValue, or Cards for those instead."
     },
     "BarChart": {
       "signature": "BarChart(title?: string, data: {label: string, value: number}[])",
@@ -500,7 +500,7 @@
         ],
         "additionalProperties": false,
         "id": "CodeBlock",
-        "description": "A block of code or command output."
+        "description": "A block of literal code or command output. Use ONLY for actual code/commands/logs/output. Do NOT use it to draw diagrams, pipelines, flows, trees, timelines, tables, or hierarchies — use Steps, Tree, Table, List, KeyValue, or Cards for those instead."
       },
       "BarChart": {
         "type": "object",
@@ -925,11 +925,13 @@
       "Do not use Query, Mutation, tool calls, actions, $state, or event handlers. Produce static display UI only.",
       "Keep tables small (few columns/rows) to fit terminal width. Prefer List/KeyValue when data is narrow.",
       "Use BarChart only for simple numeric comparisons (<= 8 bars).",
+      "CodeBlock is ONLY for literal code, shell commands, logs, or raw command output. NEVER use CodeBlock to draw ASCII-art diagrams, pipelines, architectures, flows, trees, timelines, or tables — that renders as plain text and reads badly. Express structure natively instead: Steps for ordered pipelines/stages, Tree for hierarchies/branching, Table for stage-by-stage breakdowns, KeyValue for specs/params, List for sequences, Card/KeyValue for details. Put prose explanations in Text/Callout, not in CodeBlock.",
       "For Image, prefer an HTTP(S) URL source; local file paths are also allowed. Always include a short alt/caption when useful.",
       "Do not emit OpenUI Lang in reasoning; only in the final openui code block."
     ],
     "examples": [
-      "```openui\nroot = Root([\n  Title(\"Deploy status\", \"h1\"),\n  KeyValue([{ label: \"Service\", value: \"api\" }, { label: \"Version\", value: \"1.4.2\" }]),\n  Callout(\"All checks passed.\", \"success\", \"Healthy\"),\n  Table([\"Check\", \"Status\"], [[\"Build\", \"pass\"], [\"Tests\", \"pass\"], [\"Lint\", \"pass\"]])\n])\n```"
+      "```openui\nroot = Root([\n  Title(\"Deploy status\", \"h1\"),\n  KeyValue([{ label: \"Service\", value: \"api\" }, { label: \"Version\", value: \"1.4.2\" }]),\n  Callout(\"All checks passed.\", \"success\", \"Healthy\"),\n  Table([\"Check\", \"Status\"], [[\"Build\", \"pass\"], [\"Tests\", \"pass\"], [\"Lint\", \"pass\"]])\n])\n```",
+      "```openui\nroot = Root([\n  Title(\"Data pipeline\", \"h1\"),\n  Text(\"Generate audio, QC it, then cache latents for training. Structure is shown natively, not as ASCII art.\", \"muted\"),\n  Steps(\"Pipeline\", [\n    { title: \"Generate\", status: \"done\", detail: \"5,040 clips @ 48 kHz from 252 prompts\" },\n    { title: \"Quality check\", status: \"active\", detail: \"WER, speaker similarity, clipping/silence\" },\n    { title: \"Encode latents\", status: \"pending\", detail: \"16 kHz -> 25 Hz, 64-d per frame\" },\n    { title: \"Train student\", status: \"pending\", detail: \"latent-space training, decoder frozen\" }\n  ]),\n  Tree(\"Artifacts\", [\n    { label: \"kaggle_out/run1\", children: [\n      { label: \"clips (FLAC 48 kHz)\" },\n      { label: \"qc/metrics.json\" },\n      { label: \"latents (fp16 memmap)\" }\n    ] }\n  ]),\n  Table([\"Stage\", \"Input\", \"Output\"], [\n    [\"Generate\", \"252 prompts x 4 styles\", \"5,040 clips\"],\n    [\"QC\", \"clips\", \"pass/fail + scores\"],\n    [\"Encode\", \"48 kHz audio\", \"64-d latents @ 25 Hz\"]\n  ])\n])\n```"
     ]
   }
 }
