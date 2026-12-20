@@ -108,7 +108,7 @@ function NodeView(props: { node: unknown }) {
       return <div style={{ ...box, "border-color": `color-mix(in srgb, ${toneColor(tone)} 40%, transparent)` }}><Show when={p().title}><div style={{ "font-weight": "600", color: toneColor(tone) }}>{asString(p().title)}</div></Show><div>{asString(p().text)}</div></div>;
     }
     case "CodeBlock":
-      return <div style={box}><Show when={p().language}><div style={{ ...muted, "font-size": "0.8em", "margin-bottom": "4px" }}>{asString(p().language)}</div></Show><pre style={{ margin: "0", "white-space": "pre-wrap", "font-size": "0.88em" }}><code>{asString(p().code)}</code></pre></div>;
+      return <div style={{ ...box, "overflow-x": "auto" }}><Show when={p().language}><div style={{ ...muted, "font-size": "0.8em", "margin-bottom": "4px" }}>{asString(p().language)}</div></Show><pre style={{ margin: "0", "white-space": "pre", "font-size": "0.88em", "font-family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", "line-height": "1.45" }}><code>{asString(p().code)}</code></pre></div>;
     case "BarChart": {
       const data = asArray<any>(p().data).map((d) => ({ label: asString(d?.label), value: asNumber(d?.value, 0) }));
       const max = Math.max(1, ...data.map((d) => d.value));

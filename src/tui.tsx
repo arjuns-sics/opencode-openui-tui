@@ -167,10 +167,13 @@ function renderNode(node: unknown, theme: any, key: number): any {
 
     case "CodeBlock": {
       const lang = asString(p.language);
+      const codeLines = asString(p.code).split("\n");
       return (
         <box flexDirection="column" borderStyle="single" borderColor={theme?.border?.subtle} paddingLeft={1} paddingRight={1}>
           {lang ? <text fg={theme?.text?.muted}>{lang}</text> : null}
-          <text fg={theme?.text?.base}>{asString(p.code)}</text>
+          {codeLines.map((line) => (
+            <text fg={theme?.text?.base}>{line.length > 0 ? line : " "}</text>
+          ))}
         </box>
       );
     }
