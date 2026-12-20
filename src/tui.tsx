@@ -172,7 +172,7 @@ function renderNode(node: unknown, theme: any, key: number): any {
         <box flexDirection="column" borderStyle="single" borderColor={theme?.border?.subtle} paddingLeft={1} paddingRight={1}>
           {lang ? <text fg={theme?.text?.muted}>{lang}</text> : null}
           {codeLines.map((line) => (
-            <text fg={theme?.text?.base}>{line.length > 0 ? line : " "}</text>
+            <text fg={theme?.text?.base} wrapMode="none">{line.length > 0 ? line : " "}</text>
           ))}
         </box>
       );
